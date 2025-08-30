@@ -1,0 +1,27 @@
+# Archivos de ActiveMQ
+apache-activemq-*/data/
+apache-activemq-*/tmp/
+apache-activemq-*/log/
+*.log
+
+# Archivos temporales
+*.tmp
+*.temp
+*.bak
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Credenciales sensibles
+credentials.properties.backup
+*.key
+*.crt
+*.p12
+
+# Variables de entorno locales
+.env.local
+.env.production
+
+# Archivos de configuración personal
+activemq.xml.backup
