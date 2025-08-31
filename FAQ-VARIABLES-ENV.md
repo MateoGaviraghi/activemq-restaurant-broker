@@ -4,23 +4,27 @@
 
 ### 🔐 **ACTIVEMQ_USERNAME y ACTIVEMQ_PASSWORD**
 
-**RESPUESTA SIMPLE:** 
+**RESPUESTA SIMPLE:**
+
 ```env
 ACTIVEMQ_USERNAME=
 ACTIVEMQ_PASSWORD=
 ```
+
 **✅ DÉJALAS VACÍAS** - Tu broker NO requiere autenticación
 
 ---
 
 **¿De dónde salen estos valores?**
 
-1. **Para desarrollo (tu caso actual):** 
+1. **Para desarrollo (tu caso actual):**
+
    - Username: `` (vacío)
    - Password: `` (vacío)
    - **Razón**: El broker está configurado SIN autenticación obligatoria
 
 2. **Si quisieras activar autenticación (opcional):**
+
    - Se configuran en: `apache-activemq-6.1.7/conf/credentials.properties`
    - Valores por defecto: `system/manager` o `guest/password`
 
@@ -32,25 +36,29 @@ ACTIVEMQ_PASSWORD=
 
 ### 🔒 **ACTIVEMQ_SSL_KEY_PATH y ACTIVEMQ_SSL_CERT_PATH**
 
-**RESPUESTA SIMPLE:** 
+**RESPUESTA SIMPLE:**
+
 ```env
 ACTIVEMQ_SSL_KEY_PATH=
 ACTIVEMQ_SSL_CERT_PATH=
 ```
+
 **✅ DÉJALAS VACÍAS** - Tu broker NO usa SSL/HTTPS
 
 ---
 
 **¿De dónde salen estos valores?**
 
-1. **Para desarrollo (tu caso actual):** 
+1. **Para desarrollo (tu caso actual):**
+
    - SSL Key Path: `` (vacío)
    - SSL Cert Path: `` (vacío)
    - **Razón**: Usas conexiones HTTP/TCP normales (sin encriptar)
 
 2. **Si quisieras activar SSL (opcional para producción):**
+
    - Necesitarías generar certificados SSL
-   - Ejemplo: 
+   - Ejemplo:
      ```env
      ACTIVEMQ_SSL_KEY_PATH=/path/to/server.key
      ACTIVEMQ_SSL_CERT_PATH=/path/to/server.crt
@@ -124,6 +132,7 @@ ACTIVEMQ_CONNECTION_TIMEOUT=5000
 ## 🚀 **Para diferentes ambientes:**
 
 ### 📍 **Desarrollo Local (.env.development)**
+
 ```env
 # Sin autenticación, sin SSL
 ACTIVEMQ_HOST=localhost
@@ -136,6 +145,7 @@ ACTIVEMQ_SSL_CERT_PATH=
 ```
 
 ### 🏢 **Producción (.env.production)**
+
 ```env
 # Con autenticación y SSL
 ACTIVEMQ_HOST=mi-servidor-activemq.com
@@ -152,18 +162,21 @@ ACTIVEMQ_SSL_CERT_PATH=/etc/ssl/certs/activemq.crt
 ## ✅ **Verificación: ¿Está todo correcto?**
 
 ### 1. **Verificar tu configuración actual:**
+
 ```bash
 # En tu proyecto NestJS
 cat .env | grep ACTIVEMQ
 ```
 
 ### 2. **Probar conexión sin autenticación:**
+
 ```bash
 # Debe conectar exitosamente
 telnet localhost 61613
 ```
 
 ### 3. **Ver logs del broker:**
+
 ```bash
 # Desde tu carpeta del broker
 tail -f apache-activemq-6.1.7/data/activemq.log
@@ -177,7 +190,7 @@ tail -f apache-activemq-6.1.7/data/activemq.log
 
 ```env
 ACTIVEMQ_USERNAME=          # ← VACÍO (sin autenticación)
-ACTIVEMQ_PASSWORD=          # ← VACÍO (sin autenticación)  
+ACTIVEMQ_PASSWORD=          # ← VACÍO (sin autenticación)
 ACTIVEMQ_SSL_KEY_PATH=      # ← VACÍO (sin SSL)
 ACTIVEMQ_SSL_CERT_PATH=     # ← VACÍO (sin SSL)
 ```

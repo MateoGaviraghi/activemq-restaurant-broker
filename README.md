@@ -68,7 +68,7 @@ El broker maneja topics dinámicos por restaurante:
 
 ```
 restaurant.REST_001.orders  → Pizza Palace Centro
-restaurant.REST_002.orders  → Burger King Norte  
+restaurant.REST_002.orders  → Burger King Norte
 restaurant.REST_003.orders  → Sushi Express Mall
 restaurant.{ID}.orders      → Cualquier restaurante
 ```
@@ -81,15 +81,13 @@ Ver guía completa: [GUIA-BACKEND-NESTJS.md](./GUIA-BACKEND-NESTJS.md)
 
 ```typescript
 // Enviar pedido a restaurante
-await messagingService.sendOrderToRestaurant('REST_001', {
-  id: 'ORDER_123',
+await messagingService.sendOrderToRestaurant("REST_001", {
+  id: "ORDER_123",
   tableNumber: 5,
-  customerName: 'Juan Pérez',
-  items: [
-    { name: 'Pizza Margherita', quantity: 1, price: 12.99 }
-  ],
+  customerName: "Juan Pérez",
+  items: [{ name: "Pizza Margherita", quantity: 1, price: 12.99 }],
   total: 12.99,
-  restaurantName: 'Pizza Palace Centro'
+  restaurantName: "Pizza Palace Centro",
 });
 ```
 
@@ -113,10 +111,10 @@ Ver guía completa: [GUIA-FRONTEND-NEXTJS.md](./GUIA-FRONTEND-NEXTJS.md)
 
 ```tsx
 // Hook para conectar con ActiveMQ
-const { sendOrder, isConnected } = useActiveMQ('ws://localhost:61614');
+const { sendOrder, isConnected } = useActiveMQ("ws://localhost:61614");
 
 // Enviar pedido
-await sendOrder('REST_001', orderData);
+await sendOrder("REST_001", orderData);
 ```
 
 ## 📋 Estructura del Proyecto
@@ -185,6 +183,7 @@ Este proyecto está bajo la Licencia Apache 2.0 - ver [LICENSE](LICENSE) para de
 ## 👨‍💻 Autor
 
 **Mateo Gaviraghi**
+
 - GitHub: [@MateoGaviraghi](https://github.com/MateoGaviraghi)
 
 ## 🆘 Soporte
